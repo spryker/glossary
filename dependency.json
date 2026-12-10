@@ -1,5 +1,11 @@
 {
     "include": {
         "spryker/transfer": "Provides transfer objects definition with strict types."
+    },
+    "include-dev": {
+        "spryker/propel": "Used by the tests of the glossary CSV import steps, which persist through ActiveRecordBatchProcessorTrait."
+    },
+    "exclude": {
+        "spryker/propel": "Optional runtime dependency: needed only by the glossary CSV import job type, see composer suggest."
     }
 }

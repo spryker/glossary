@@ -6,8 +6,9 @@
     "require": {
         "php": ">=8.3",
         "spryker/acl-merchant-portal-extension": "^1.0.0",
+        "spryker/data-exchange-extension": "^1.0.0",
         "spryker/gui": "^3.0.0 || ^4.0.0 || ^5.8.0",
-        "spryker/kernel": "^3.52.0",
+        "spryker/kernel": "^3.76.0",
         "spryker/key-builder": "^1.0.0",
         "spryker/locale": "^3.0.0 || ^4.0.0",
         "spryker/messenger": "^3.0.0",
@@ -38,6 +39,7 @@
     "suggest": {
         "spryker/api-platform": "Required to expose the glossary-keys Backend API resource; without it the resource schema is never discovered.",
         "spryker/installer": "If you want to use Installer plugins.",
+        "spryker/propel": "If you want to use the glossary CSV import job type (glossary-csv-import), whose import steps persist keys and translations through ActiveRecordBatchProcessorTrait, minimum required version: 3.24.0.",
         "spryker/twig": "If you want to use Twig with Gui."
     },
     "autoload": {

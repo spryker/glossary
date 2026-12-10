@@ -78,4 +78,37 @@
         <property name="collection" type="array" singular="aclEntityMetadata" associative="true"/>
     </transfer>
 
+    <transfer name="ImportStepRequest" strict="true">
+        <property name="importType" type="string" description="Type of the import job being run, the key of its schema plugin."/>
+        <property name="rows" type="array" singular="row" description="Batch of rows indexed by CSV row number."/>
+        <property name="propertyNamesInFile" type="array" singular="propertyNameInFile" description="System property name to original file column name, for error messages."/>
+    </transfer>
+
+    <transfer name="ImportStepResponse" strict="true">
+        <property name="isSuccessful" type="bool"/>
+        <property name="errors" type="ImportStepError[]" singular="error"/>
+        <property name="publishEvents" type="ImportPublishEvent[]" singular="publishEvent"/>
+    </transfer>
+
+    <transfer name="ImportStepError" strict="true">
+        <property name="csvRowNumber" type="int"/>
+        <property name="errorMessage" type="string"/>
+    </transfer>
+
+    <transfer name="ImportPublishEvent" strict="true">
+        <property name="eventName" type="string"/>
+        <property name="entityId" type="int"/>
+    </transfer>
+
+    <transfer name="ExportDataProviderRequest" strict="true">
+        <property name="columns" type="array" singular="column" description="Resolved column headers."/>
+        <property name="limit" type="int" description="Maximum number of rows of the batch."/>
+        <property name="cursor" type="int" description="Cursor value of the last row of the previous batch, 0 for the first batch."/>
+    </transfer>
+
+    <transfer name="ExportStepRequest" strict="true">
+        <property name="rows" type="array" singular="row" description="Flat list of export rows, column name to value."/>
+        <property name="columns" type="array" singular="column" description="Resolved column headers."/>
+    </transfer>
+
 </transfers>

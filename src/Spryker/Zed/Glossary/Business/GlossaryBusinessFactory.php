@@ -7,6 +7,16 @@
 
 namespace Spryker\Zed\Glossary\Business;
 
+use Spryker\Zed\DataExchangeExtension\Dependency\Plugin\ColumnPlaceholderProviderInterface;
+use Spryker\Zed\DataExchangeExtension\Dependency\Plugin\ExportDataProviderInterface;
+use Spryker\Zed\DataExchangeExtension\Dependency\Plugin\ExportStepInterface;
+use Spryker\Zed\DataExchangeExtension\Dependency\Plugin\ImportStepInterface;
+use Spryker\Zed\Glossary\Business\DataExport\DataProvider\Glossary\GlossaryExportDataProvider;
+use Spryker\Zed\Glossary\Business\DataExport\ExportStep\Glossary\GlossaryTranslationExportStep;
+use Spryker\Zed\Glossary\Business\DataExport\PlaceholderProvider\Glossary\GlossaryPlaceholderProvider;
+use Spryker\Zed\Glossary\Business\DataImport\ImportStep\Glossary\GlossaryKeyStep;
+use Spryker\Zed\Glossary\Business\DataImport\ImportStep\Glossary\GlossaryTranslationStep;
+use Spryker\Zed\Glossary\Business\DataImport\ImportStep\Glossary\GlossaryValidationStep;
 use Spryker\Zed\Glossary\Business\Internal\GlossaryInstaller;
 use Spryker\Zed\Glossary\Business\Key\KeyManager;
 use Spryker\Zed\Glossary\Business\Key\KeyReader;
@@ -94,5 +104,57 @@ class GlossaryBusinessFactory extends AbstractBusinessFactory
     public function createGlossaryKeyReader(): KeyReaderInterface
     {
         return new KeyReader($this->getRepository());
+    }
+
+    /**
+     * @return array<\Spryker\Zed\DataExchangeExtension\Dependency\Plugin\ImportStepInterface>
+     */
+    public function createGlossaryImportSteps(): array
+    {
+        return [
+            $this->createGlossaryValidationStep(),
+            $this->createGlossaryKeyStep(),
+            $this->createGlossaryTranslationStep(),
+        ];
+    }
+
+    public function createGlossaryValidationStep(): ImportStepInterface
+    {
+        return new GlossaryValidationStep($this->getLocaleFacade());
+    }
+
+    public function createGlossaryKeyStep(): ImportStepInterface
+    {
+        return new GlossaryKeyStep($this->getLocaleFacade());
+    }
+
+    public function createGlossaryTranslationStep(): ImportStepInterface
+    {
+        return new GlossaryTranslationStep($this->getLocaleFacade());
+    }
+
+    /**
+     * @return array<\Spryker\Zed\DataExchangeExtension\Dependency\Plugin\ExportStepInterface>
+     */
+    public function createGlossaryExportSteps(): array
+    {
+        return [
+            $this->createGlossaryTranslationExportStep(),
+        ];
+    }
+
+    public function createGlossaryTranslationExportStep(): ExportStepInterface
+    {
+        return new GlossaryTranslationExportStep();
+    }
+
+    public function createGlossaryExportDataProvider(): ExportDataProviderInterface
+    {
+        return new GlossaryExportDataProvider();
+    }
+
+    public function createGlossaryPlaceholderProvider(): ColumnPlaceholderProviderInterface
+    {
+        return new GlossaryPlaceholderProvider($this->getLocaleFacade());
     }
 }

@@ -26,6 +26,7 @@ suites:
                 - \SprykerTest\Shared\Glossary\Helper\TranslationHelper
                 - \SprykerTest\Service\Container\Helper\ContainerHelper
                 - \SprykerTest\Zed\Store\Helper\StoreDependencyHelper
+                - \SprykerTest\Zed\Testify\Helper\Business\BusinessHelper
 
     Communication:
         path: Communication

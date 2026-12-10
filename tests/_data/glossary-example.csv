@@ -1,0 +1,6 @@
+Code,Translation (EN-US),Translation (DE-DE)
+glossary-csv-example.greeting,Hello,Hallo
+glossary-csv-example.farewell,Goodbye,
+glossary-csv-example.greeting,Hi,
+glossary-csv-example.cart.empty,"Your cart is empty, add a product to continue","Dein Warenkorb ist leer, füge ein Produkt hinzu"
+glossary-csv-example.cart.total,Total amount including VAT,Gesamtbetrag inkl. MwSt.
