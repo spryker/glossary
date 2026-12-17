@@ -74,7 +74,7 @@ class TranslationForm extends AbstractType
     protected function addGlossaryKeyField(FormBuilderInterface $builder)
     {
         $builder->add(static::FIELD_GLOSSARY_KEY, TextType::class, [
-            'label' => 'Name',
+            'label' => 'Code',
             'constraints' => $this->createGlossaryKeyConstraints(),
         ]);
 
@@ -171,7 +171,7 @@ class TranslationForm extends AbstractType
         $constraints[] = new Callback(
             callback: function ($glossaryKey, ExecutionContextInterface $contextInterface) {
                 if ($this->getFacade()->hasKey($glossaryKey)) {
-                    $contextInterface->addViolation('Translation key already exists.');
+                    $contextInterface->addViolation('This code is already in use. Please choose a different code.');
                 }
             },
             groups: [static::GROUP_UNIQUE_GLOSSARY_KEY_CHECK],

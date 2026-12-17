@@ -65,7 +65,7 @@ class TranslationTable extends AbstractTable
     {
         $headers = [
             SpyGlossaryKeyTableMap::COL_ID_GLOSSARY_KEY => '#',
-            SpyGlossaryKeyTableMap::COL_KEY => 'Name',
+            SpyGlossaryKeyTableMap::COL_KEY => 'Code',
         ];
 
         foreach ($this->locales as $key => $value) {

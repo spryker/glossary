@@ -1,4 +1,5 @@
 "Back to Translations","Zurück zu Übersetzungen"
+Code,Code
 "Create Translation","Übersetzung erstellen"
 "Edit Translation","Übersetzung bearbeiten"
 Glossary,Glossar
@@ -7,6 +8,7 @@ Glossary,Glossar
 "List of translations","Liste der Übersetzungen"
 "Overview of Translations","Übersicht der Übersetzungen"
 Save,Speichern
+"This code is already in use. Please choose a different code.","Dieser Code wird bereits verwendet. Bitte wählen Sie einen anderen Code."
 "Translation %d was created successfully.","Übersetzung %d wurde erfolgreich erstellt."
 "Translation %d was updated successfully.","Übersetzung %d wurde erfolgreich aktualisiert."
 "Translation details",Übersetzungsdetails

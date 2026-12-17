@@ -33,10 +33,8 @@ class UpdateTranslationForm extends TranslationForm
     protected function addGlossaryKeyField(FormBuilderInterface $builder)
     {
         $builder->add(static::FIELD_GLOSSARY_KEY, TextType::class, [
-            'label' => 'Name',
-            'attr' => [
-                'readonly' => 'readonly',
-            ],
+            'label' => 'Code',
+            'disabled' => true,
         ]);
 
         return $this;

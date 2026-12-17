@@ -1,4 +1,5 @@
 "Back to Translations","Back to Translations"
+Code,Code
 "Create Translation","Create Translation"
 "Edit Translation","Edit Translation"
 Glossary,Glossary
@@ -7,6 +8,7 @@ Glossary,Glossary
 "List of translations","List of translations"
 "Overview of Translations","Overview of Translations"
 Save,Save
+"This code is already in use. Please choose a different code.","This code is already in use. Please choose a different code."
 "Translation %d was created successfully.","Translation %d was created successfully."
 "Translation %d was updated successfully.","Translation %d was updated successfully."
 "Translation details","Translation details"
